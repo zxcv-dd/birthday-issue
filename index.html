@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e8d8">
+  <title>二十岁 · 生日快乐</title>
+  <meta name="description" content="给二十岁的你：一本关于光的生日相册。旧胶片、万有引力、当潮汐漫溢。">
+  <meta property="og:title" content="二十岁 · 生日快乐">
+  <meta property="og:description" content="一本关于光的相册，送给今天唯一的主角。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/full/01.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23d95a30'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23fff7ea'%3E20%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/NotoSerifSC-Birthday.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=name6">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- 右上角：八音盒唱片开关（黑胶播放时自转，暂停即停） -->
+  <button class="music-box" id="musicBox" type="button" role="switch" aria-checked="false" aria-label="八音盒：关。点击播放生日快乐八音盒" title="点击开 / 关八音盒">
+    <span class="vinyl" aria-hidden="true">
+      <span class="vinyl-rotor">
+        <span class="vinyl-label">
+          <span class="vinyl-side">SIDE A</span>
+          <span class="vinyl-num">20</span>
+          <span class="vinyl-star">✦</span>
+        </span>
+      </span>
+      <span class="vinyl-sheen"></span>
+    </span>
+    <span class="music-copy">
+      <span class="music-name">八音盒</span>
+      <span class="music-state" id="musicState" aria-live="polite">OFF · 点击播放</span>
+    </span>
+  </button>
+
+  <!-- 封面 -->
+  <header class="hero page-sheet" id="cover" data-page="01" data-page-title="封面" data-folio="off">
+    <div class="hero-media">
+      <img src="assets/img/full/01.webp" width="1385" height="1800" alt="王俊凯穿米白色衬衫倚在暖棕色书架旁，一道橘红色胶片光轨掠过画面" fetchpriority="high" decoding="async">
+      <div class="hero-photo-label"><span>PHOTO 01</span>旧胶片里的光 <em class="hero-zoom">点击放大</em></div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-top">
+        <p class="eyebrow">BIRTHDAY ISSUE <span>·</span> VOL. 20</p>
+        <div class="hero-name-wrap">
+          <p class="hero-for" id="heroFor">给二十岁的你</p>
+        </div>
+      </div>
+      <div class="hero-main">
+        <h1 class="hero-title">
+          <span class="t-main">二十岁</span>
+          <span class="t-sub">生日快乐</span>
+        </h1>
+        <p class="hero-lead" id="heroLead">一本关于光的相册，<br>送给今天唯一的主角。</p>
+      </div>
+      <div class="hero-foot">
+        <div class="hero-date">
+          <strong>2026.12.26</strong>
+          <span>旧胶片 · 万有引力 · 当潮汐漫溢</span>
+        </div>
+        <a href="#contents" class="scroll-cue" aria-label="向下翻，翻开目录">
+          <span>翻开目录</span><i></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 目录 -->
+    <section class="section toc page-sheet" id="contents" aria-labelledby="contents-title" data-page="02" data-page-title="目录">
+      <div class="wrap">
+        <header class="section-head toc-head" data-reveal>
+          <p class="eyebrow">CONTENTS <span>·</span> 本期目录</p>
+          <h2 id="contents-title">先翻目录，<br>再一页一页收藏。</h2>
+          <p class="lead">这是一本可以跳着读的小书：按页码，或者按此刻的心情。</p>
+        </header>
+        <div class="toc-layout">
+          <ol class="toc-list" data-reveal>
+            <li><a href="#letter"><span class="toc-name">写给二十岁的你</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">03</span></a></li>
+            <li><a href="#film"><span class="toc-name">旧胶片里的光</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">04</span></a></li>
+            <li><a href="#gravity"><span class="toc-name">万有引力</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">05</span></a></li>
+            <li><a href="#mono"><span class="toc-name">黑白之间</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">06</span></a></li>
+            <li><a href="#insert"><span class="toc-name">夹页小册子 · 快乐使用手册</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">07</span></a></li>
+            <li><a href="#stage"><span class="toc-name">当潮汐漫溢</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">08</span></a></li>
+            <li><a href="#seasons"><span class="toc-name">雪与海</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">09</span></a></li>
+            <li><a href="#hall"><span class="toc-name">你喜欢的一切</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">10</span></a></li>
+            <li><a href="#slip"><span class="toc-name">抽一张二十岁的签</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">11</span></a></li>
+            <li><a href="#wish"><span class="toc-name">许愿时间</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">12</span></a></li>
+            <li><a href="#end"><span class="toc-name">尾声 · 写给三十岁的自己</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">13</span></a></li>
+            <li><a href="#back-cover"><span class="toc-name">封底 · 慢慢写</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-no">14</span></a></li>
+          </ol>
+          <aside class="toc-issue" data-reveal>
+            <span class="toc-issue-label">BIRTHDAY ISSUE</span>
+            <strong>VOL. 20</strong>
+            <p>2026.12.26<br>限定 · 生日纪念</p>
+            <p class="toc-issue-to">TO · <span id="tocGuest">亲爱的你</span></p>
+            <span class="toc-issue-mark" aria-hidden="true">20</span>
+          </aside>
+        </div>
+        <p class="toc-foot" data-reveal>— 点一下条目，可以直接翻到那一页 —</p>
+      </div>
+    </section>
+
+    <!-- 信 -->
+    <section class="section letter page-sheet" id="letter" data-page="03" data-page-title="写给二十岁的你" aria-labelledby="letter-title">
+      <div class="wrap">
+        <article class="letter-card" data-reveal>
+          <p class="eyebrow">A LETTER FOR YOU</p>
+          <h2 id="letter-title" class="letter-title">写给二十岁的你</h2>
+          <div class="letter-body">
+            <p class="letter-salute" id="letterSalute" hidden>亲爱的 <span id="letterName"></span>：</p>
+            <p class="letter-open">二十岁，是很好很好的年纪。</p>
+            <p>愿你二十岁的这一年，<br>奔走在自己的热爱里。<br>所遇皆温柔，所求皆有回响。</p>
+            <p>喜欢的人和事，<br>都要一直喜欢下去。</p>
+            <p>愿你像他们一样，<br>被光照亮，也成为光。</p>
+          </div>
+          <div class="letter-sign">
+            <span class="letter-wish">生日快乐 · 万事胜意</span>
+            <span class="letter-from">—— 写给你的第二十个生日</span>
+          </div>
+          <span class="letter-stamp" aria-hidden="true">20</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第一章：旧胶片 -->
+    <section class="section film page-sheet" id="film" data-page="04" data-page-title="旧胶片里的光" aria-labelledby="film-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">CHAPTER 01 <span>·</span> 旧胶片</p>
+          <h2 id="film-title">旧胶片里的光</h2>
+          <p class="lead">有些画面不用很满，一束光落下来，就足够记住很久。</p>
+        </header>
+        <div class="film-layout">
+          <figure class="photo-card film-main" data-reveal>
+            <img src="assets/img/full/03.webp" width="1800" height="993" loading="lazy" decoding="async" alt="王俊凯举着复古相机遮住半张脸，暖红色胶片光线下望向镜头">
+            <figcaption><span>03</span>把这一刻，留在取景框里</figcaption>
+          </figure>
+          <div class="film-row">
+            <figure class="photo-card film-small" data-reveal>
+              <img src="assets/img/full/02.webp" width="1800" height="993" loading="lazy" decoding="async" alt="暖棕色书房里王俊凯坐在椅子上，夜色与手写生日快乐字样铺满画面">
+              <figcaption><span>02</span>夜色把祝福写得很大</figcaption>
+            </figure>
+            <figure class="photo-card film-small film-offset" data-reveal>
+              <img src="assets/img/full/04.webp" width="1800" height="993" loading="lazy" decoding="async" alt="王俊凯蹲在黑色电影摄影机旁，地上散落着许多胶卷">
+              <figcaption><span>04</span>镜头之外，是满地散落的旧时光</figcaption>
+            </figure>
+          </div>
+        </div>
+        <aside class="note-card film-note" data-reveal>
+          <span class="note-tape" aria-hidden="true"></span>
+          <p class="note-kicker">FILM NOTE · 胶片手记</p>
+          <p class="note-text">“有些光不用追，<br>它自己会落在你身上。”</p>
+          <span class="note-sign">— 旧胶片里的第 20 格</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 第二章：万有引力 -->
+    <section class="section color page-sheet" id="gravity" data-page="05" data-page-title="万有引力" aria-labelledby="gravity-title">
+      <span class="blob blob-a" aria-hidden="true"></span>
+      <span class="blob blob-b" aria-hidden="true"></span>
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">CHAPTER 02 <span>·</span> 万有引力</p>
+          <h2 id="gravity-title">每一种你，都成立</h2>
+          <p class="lead">可以是番茄红，是奶油白，是牛油果绿；二十岁，本来就不必只有一种颜色。</p>
+          <ul class="palette-dots" aria-label="本篇章配色">
+            <li><i style="--dot:#d94b32"></i>番茄红</li>
+            <li><i style="--dot:#ee8a43"></i>橘皮橙</li>
+            <li><i style="--dot:#f4e8d6"></i>奶油白</li>
+            <li><i style="--dot:#8b9b5b"></i>牛油果绿</li>
+          </ul>
+        </header>
+
+        <figure class="photo-card color-opener" data-reveal>
+          <img src="assets/img/full/09.webp" width="1800" height="1339" loading="lazy" decoding="async" alt="木屋里王俊凯躺在手绘大鱼下，画面是奶油色、粉色和蓝色">
+          <figcaption><span>09</span>做一场彩色的梦</figcaption>
+        </figure>
+
+        <div class="mosaic-block" data-reveal>
+          <figure class="photo-card tall">
+            <img src="assets/img/full/07.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="红色针织衫近景，王俊凯戴着碎花渔夫帽直视镜头">
+            <figcaption><span>07</span>万有引力</figcaption>
+          </figure>
+          <div class="mosaic-stack">
+            <figure class="photo-card">
+              <img src="assets/img/full/05.webp" width="1800" height="1166" loading="lazy" decoding="async" alt="王俊凯穿橙色衬衫、戴蓝色渔夫帽站在暖色复古房间里">
+              <figcaption><span>05</span>橘色的风，吹进二十岁</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/06.webp" width="1800" height="1166" loading="lazy" decoding="async" alt="王俊凯穿红色针织衫、戴碎花渔夫帽斜倚在暖光中">
+              <figcaption><span>06</span>番茄红的心事</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="mosaic-block mosaic-block-b" data-reveal>
+          <figure class="photo-card tall">
+            <img src="assets/img/full/08.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="王俊凯穿彩色针织背心，抱着一床热带水果">
+            <figcaption><span>08</span>夏天被装进了房间</figcaption>
+          </figure>
+          <div class="mosaic-stack">
+            <figure class="photo-card">
+              <img src="assets/img/full/12.webp" width="1800" height="1166" loading="lazy" decoding="async" alt="王俊凯穿橙色衬衫低头站在暖色房间里">
+              <figcaption><span>12</span>把热闹调成静音</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/17.webp" width="1800" height="1166" loading="lazy" decoding="async" alt="暖光近景，王俊凯穿黑白印花衬衫倚靠着看向镜头">
+              <figcaption><span>17</span>暖光落在眼睛里</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="color-extras" data-reveal>
+          <div class="swatch-card"><i style="--c:#D94B32"></i><b>番茄红</b><span>#D94B32</span></div>
+          <div class="swatch-card"><i style="--c:#EE8A43"></i><b>橘皮橙</b><span>#EE8A43</span></div>
+          <div class="swatch-card"><i style="--c:#F4E8D6"></i><b>奶油白</b><span>#F4E8D6</span></div>
+          <div class="swatch-card"><i style="--c:#8B9B5B"></i><b>牛油果绿</b><span>#8B9B5B</span></div>
+          <div class="color-quote">
+            <small>COLOR NOTE · 配色手记</small>
+            把二十岁，<br>穿成一盒<em>彩色蜡笔</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 间奏：黑白 -->
+    <section class="section mono page-sheet" id="mono" data-page="06" data-page-title="黑白之间" aria-labelledby="mono-title">
+      <div class="wrap">
+        <header class="section-head mono-head" data-reveal>
+          <p class="eyebrow">INTERLUDE <span>·</span> 黑白</p>
+          <h2 id="mono-title">把世界调成黑白，<br>听一会儿自己</h2>
+          <p class="lead">不用一直热闹。安静下来，也仍然有光。</p>
+        </header>
+        <div class="bw-grid">
+          <figure class="photo-card" data-reveal>
+            <img src="assets/img/full/10.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="黑白光影下的王俊凯近景特写">
+            <figcaption><span>10</span>光与影之间</figcaption>
+          </figure>
+          <figure class="photo-card" data-reveal>
+            <img src="assets/img/full/11.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="黑白正面肖像，王俊凯直视镜头">
+            <figcaption><span>11</span>另一种安静</figcaption>
+          </figure>
+          <figure class="photo-card" data-reveal>
+            <img src="assets/img/full/13.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="黑白侧颜肖像，王俊凯穿印花衬衫">
+            <figcaption><span>13</span>侧过脸，也是风景</figcaption>
+          </figure>
+          <figure class="photo-card" data-reveal>
+            <img src="assets/img/full/14.webp" width="1409" height="1800" loading="lazy" decoding="async" alt="黑白肖像，王俊凯戴着渔夫帽望向镜头">
+            <figcaption><span>14</span>少年与帽檐</figcaption>
+          </figure>
+          <figure class="photo-card" data-reveal>
+            <img src="assets/img/full/15.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="黑白肖像，王俊凯穿条纹针织背心靠在椅背上">
+            <figcaption><span>15</span>半格留白</figcaption>
+          </figure>
+          <figure class="photo-card bw-wide" data-reveal>
+            <img src="assets/img/full/16.webp" width="1800" height="1166" loading="lazy" decoding="async" alt="黑白横幅，王俊凯穿针织开衫仰起头">
+            <figcaption><span>16</span>向上看的时候</figcaption>
+          </figure>
+        </div>
+        <aside class="mono-note" data-reveal>
+          <span class="mono-quote-mark" aria-hidden="true">“</span>
+          <p>热闹是别人的，<br>安静也可以是自己的。</p>
+          <span class="mono-note-tag">BLACK &amp; WHITE · 留白</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 夹页：一本嵌在页面里的小册子 -->
+    <section class="section insert page-sheet" id="insert" aria-labelledby="insert-title" data-page="07" data-page-title="夹页小册子">
+      <div class="wrap">
+        <header class="section-head insert-head" data-reveal>
+          <p class="eyebrow">INSERT <span>·</span> 夹页小册子</p>
+          <h2 id="insert-title">这一页里，<br>还藏着一本小书。</h2>
+          <p class="lead">随手夹在本刊中间的一册《快乐使用手册》，一共六页。慢慢翻，不赶时间。</p>
+        </header>
+        <div class="insert-layout">
+          <div class="insert-note-col" data-reveal>
+            <span class="insert-paperclip" aria-hidden="true"></span>
+            <p class="insert-side-label">POCKET EDITION · NO.0020</p>
+            <p class="insert-side-text">有些话不适合写成长信，<br>就折成一本小册子，夹在这里。</p>
+            <ul class="insert-tips">
+              <li>点「下一页」慢慢翻</li>
+              <li>也可以直接点下面的小圆点</li>
+              <li>读完记得把它夹回这一页</li>
+            </ul>
+            <span class="insert-doodle" aria-hidden="true">✦</span>
+          </div>
+          <div class="mini-book-wrap" data-reveal>
+            <div class="mini-book" id="miniBook" role="group" aria-roledescription="小册子" aria-label="夹页小册子，共六页">
+              <article class="mini-page mini-cover is-active" data-mini-page="1" aria-hidden="false">
+                <p class="mini-kicker">POCKET EDITION · NO.0020</p>
+                <p class="mini-cover-age" aria-hidden="true">20</p>
+                <h3>快乐使用手册</h3>
+                <p class="mini-cover-sub">夹页小册子 · 送给今天的你</p>
+                <div class="mini-cover-footer"><span>2026.12.26</span><span>01 / 06</span></div>
+              </article>
+              <article class="mini-page" data-mini-page="2" aria-hidden="true">
+                <p class="mini-kicker">PAGE 02 · 关键词</p>
+                <h3>今天的关键词</h3>
+                <div class="mini-chips">
+                  <span>明亮</span><span>松弛</span><span>自由</span><span>好奇</span><span>热烈</span>
+                  <span>清醒</span><span>温柔</span><span>尽兴</span><span>可爱</span><span>勇敢</span>
+                </div>
+                <p class="mini-footnote">不必全部做到，挑一个喜欢的带走。</p>
+              </article>
+              <article class="mini-page" data-mini-page="3" aria-hidden="true">
+                <p class="mini-kicker">PAGE 03 · 小事</p>
+                <h3>今天适合做的 5 件小事</h3>
+                <ul class="mini-checklist">
+                  <li>听一首一听就开心的歌</li>
+                  <li>认真吃一顿喜欢的饭</li>
+                  <li>拍一张笑得很好看的照片</li>
+                  <li>和重要的人说一句「谢谢」</li>
+                  <li>早点睡，把好心情留给明天</li>
+                </ul>
+                <p class="mini-footnote">不用五件都做，挑一件就很好。</p>
+              </article>
+              <article class="mini-page" data-mini-page="4" aria-hidden="true">
+                <p class="mini-kicker">PAGE 04 · 清单</p>
+                <h3>二十岁，想试试的事</h3>
+                <ul class="mini-lines">
+                  <li>去看一场喜欢的演出</li>
+                  <li>学会一件一直想学的事</li>
+                  <li>多拍一些笑得很好看的照片</li>
+                  <li>对自己更好一点</li>
+                </ul>
+                <p class="mini-footnote">剩下的，留给你慢慢写。</p>
+              </article>
+              <article class="mini-page" data-mini-page="5" aria-hidden="true">
+                <p class="mini-kicker">PAGE 05 · 给你</p>
+                <h3>给明天的你</h3>
+                <p class="mini-quote">“不用急着成为谁，<br>先成为你自己喜欢的样子。”</p>
+                <p class="mini-footnote">—— 来自今天的一点心意</p>
+              </article>
+              <article class="mini-page mini-back" data-mini-page="6" aria-hidden="true">
+                <p class="mini-kicker">PAGE 06 · 后环衬</p>
+                <h3>这一小册，<br>写到你这里。</h3>
+                <p class="mini-back-text">剩下的空白页，<br>留给你的二十岁。</p>
+                <p class="mini-footnote">— 完 —</p>
+              </article>
+            </div>
+            <div class="mini-book-controls">
+              <button type="button" class="mini-nav" id="miniPrev" aria-label="小册子上一页">←</button>
+              <div class="mini-dots" id="miniDots" aria-label="小册子页码"></div>
+              <span class="mini-count" id="miniCount" aria-live="polite">01 / 06</span>
+              <button type="button" class="mini-nav" id="miniNext" aria-label="小册子下一页">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三章：舞台 -->
+    <section class="section stage page-sheet" id="stage" data-page="08" data-page-title="当潮汐漫溢" aria-labelledby="stage-title">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">CHAPTER 03 <span>·</span> 当潮汐漫溢</p>
+          <h2 id="stage-title">灯亮起来，蓝海就醒了</h2>
+          <p class="lead">他把舞台站成了海。也希望你走进自己的二十岁，像走进一场灯为你亮着的演出。</p>
+        </header>
+        <div class="stage-layout">
+          <figure class="photo-card stage-feature" data-reveal>
+            <img src="assets/img/full/19.webp" width="690" height="1035" loading="lazy" decoding="async" alt="浅紫色头发的王俊凯穿白西装坐在舞台高台上，蓝紫色灯光落在他身上">
+            <figcaption><span>19</span>月光落在舞台上</figcaption>
+          </figure>
+          <div class="stage-grid">
+            <figure class="photo-card" data-reveal>
+              <img src="assets/img/full/18.webp" width="690" height="1035" loading="lazy" decoding="async" alt="王俊凯浅紫色头发，穿白西装系粉色领带，握着立麦唱歌">
+              <figcaption><span>18</span>白西装与粉领带</figcaption>
+            </figure>
+            <figure class="photo-card" data-reveal>
+              <img src="assets/img/full/20.webp" width="690" height="1035" loading="lazy" decoding="async" alt="王俊凯穿黑色亮片外套，在蓝色舞台灯光下握麦开唱">
+              <figcaption><span>20</span>黑亮片在蓝海里闪</figcaption>
+            </figure>
+            <figure class="photo-card" data-reveal>
+              <img src="assets/img/full/21.webp" width="690" height="1035" loading="lazy" decoding="async" alt="王俊凯戴白色头饰，穿粗花呢背心，握着麦克风微笑">
+              <figcaption><span>21</span>一笑，灯就亮了</figcaption>
+            </figure>
+            <figure class="photo-card" data-reveal>
+              <img src="assets/img/full/22.webp" width="690" height="1035" loading="lazy" decoding="async" alt="王俊凯穿格纹衬衫和亮片长裤站在蓝紫色舞台上">
+              <figcaption><span>22</span>潮汐漫溢时</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="ticket-stub" data-reveal>
+          <div class="ticket-main">
+            <p class="ticket-kicker">ADMIT ONE · 生日限定场</p>
+            <p class="ticket-title">当潮汐漫溢</p>
+            <p class="ticket-meta">蓝海区 20 排 20 座 · 入场券：你的二十岁</p>
+          </div>
+          <div class="ticket-side" aria-hidden="true">
+            <span>2026</span>
+            <strong>20</strong>
+            <span>NO.0020</span>
+          </div>
+        </div>
+        <p class="stage-quote" data-reveal>“他把舞台站成了海。而你，也要在自己的二十岁里发光。”</p>
+      </div>
+    </section>
+
+    <!-- 番外：雪与海，另一面的他 -->
+    <section class="section seasons page-sheet" id="seasons" data-page="09" data-page-title="雪与海" aria-labelledby="seasons-title">
+      <div class="wrap">
+        <header class="section-head seasons-head" data-reveal>
+          <p class="eyebrow">BONUS TRACKS <span>·</span> 雪与海</p>
+          <h2 id="seasons-title">少年的另一面，<br>是雪，也是海</h2>
+          <p class="lead">见过他在舞台上的光，也看看他在雪地里笑、在海风里发呆的样子。</p>
+        </header>
+
+        <div class="season-group winter-group" data-reveal>
+          <div class="season-label">
+            <span class="season-tag winter-tag">WINTER</span>
+            <h3>雪落下的时候</h3>
+            <span class="season-rule"></span>
+          </div>
+          <div class="winter-grid">
+            <figure class="photo-card winter-portrait">
+              <img src="assets/img/full/23.webp" width="1201" height="1800" loading="lazy" decoding="async" alt="王俊凯穿黑色滑雪服站在雪地滑板上，身后是白雪覆盖的小木屋">
+              <figcaption><span>23</span>在雪里，滑出自己的方向</figcaption>
+            </figure>
+            <figure class="photo-card winter-portrait">
+              <img src="assets/img/full/24.webp" width="1403" height="1800" loading="lazy" decoding="async" alt="王俊凯在雪中侧脸望向远方，怀里抱着一只柴犬">
+              <figcaption><span>24</span>侧过脸，柴犬也替你温柔</figcaption>
+            </figure>
+            <figure class="photo-card winter-portrait">
+              <img src="assets/img/full/26.webp" width="1328" height="1800" loading="lazy" decoding="async" alt="王俊凯穿白色连帽衫戴金丝眼镜，闭眼站在雪中">
+              <figcaption><span>26</span>把世界安静成一场雪</figcaption>
+            </figure>
+            <aside class="season-note winter-note" data-reveal>
+              <p class="note-kicker"><span class="kicker-en">WINTER NOTE · </span>冬日手记</p>
+              <p>雪落下来的时候，<br>世界会安静一点，<br>心事也是。</p>
+              <small>把这一页，留给冬天</small>
+            </aside>
+            <figure class="photo-card winter-wide">
+              <img src="assets/img/full/25.webp" width="1800" height="1201" loading="lazy" decoding="async" alt="王俊凯穿深蓝卫衣戴眼镜坐在窗边，手边一杯热饮，桌旁探出一只柴犬">
+              <figcaption><span>25</span>一杯热咖啡，一只小狗，一个下午</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/31.webp" width="1400" height="1800" loading="lazy" decoding="async" alt="王俊凯穿白色连帽衫，捧起一捧雪挡住半张脸">
+              <figcaption><span>31</span>接住一片雪</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/32.webp" width="1800" height="1201" loading="lazy" decoding="async" alt="王俊凯穿蓝白拼色滑雪服坐在红色缆车里，望着窗外的雪山">
+              <figcaption><span>32</span>缆车窗外，是慢慢后退的雪山</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/33.webp" width="1800" height="1201" loading="lazy" decoding="async" alt="王俊凯穿蓝白滑雪服靠在红色缆车座椅上闭眼小憩，窗外是雪山">
+              <figcaption><span>33</span>在雪山之间，偷睡一个午觉</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/34.webp" width="1800" height="1201" loading="lazy" decoding="async" alt="王俊凯穿白色外套和浅紫长裤躺在雪地里，笑得露出虎牙">
+              <figcaption><span>34</span>躺在雪里，笑成一束光</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/35.webp" width="1201" height="1800" loading="lazy" decoding="async" alt="王俊凯穿白色和暖黄色拼接连帽衫、戴眼镜站在雪地冰雕旁，手里捧着一杯热饮">
+              <figcaption><span>35</span>雪地里的一抹暖黄</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="season-group summer-group" data-reveal>
+          <div class="season-label">
+            <span class="season-tag summer-tag">SUMMER</span>
+            <h3>海风吹过来的时候</h3>
+            <span class="season-rule"></span>
+          </div>
+          <div class="summer-grid">
+            <figure class="photo-card">
+              <img src="assets/img/full/27.webp" width="1024" height="1535" loading="lazy" decoding="async" alt="王俊凯穿蓝色工装外套坐在沙滩上喝波子汽水">
+              <figcaption><span>27</span>海风把夏天吹成了汽水味</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/28.webp" width="1024" height="1535" loading="lazy" decoding="async" alt="王俊凯在海边举着相机挡住半张脸">
+              <figcaption><span>28</span>镜头对着你，你对着镜头</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/29.webp" width="1024" height="1598" loading="lazy" decoding="async" alt="王俊凯穿拼色针织背心坐在海边，衣领上挂着墨镜">
+              <figcaption><span>29</span>把海的颜色，穿在身上</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/30.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="王俊凯背对镜头站在海边，朝大海张开双臂">
+              <figcaption><span>30</span>张开手，去抱一整个夏天</figcaption>
+            </figure>
+            <aside class="season-note summer-note" data-reveal>
+              <p class="note-kicker"><span class="kicker-en">SUMMER NOTE · </span>夏日手记</p>
+              <p>把海风装进口袋，<br>把夏天过慢一点。</p>
+              <small>把这一页，留给夏天</small>
+            </aside>
+            <figure class="photo-card">
+              <img src="assets/img/full/36.webp" width="1024" height="1535" loading="lazy" decoding="async" alt="王俊凯穿蓝色工装衬衫站在海边，侧过脸望向远处">
+              <figcaption><span>36</span>海风经过的时候，侧过脸</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/37.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="王俊凯穿拼色针织背心站在海边，微微低头，金色阳光落在侧脸">
+              <figcaption><span>37</span>低头的时候，海也在看你</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/38.webp" width="1024" height="1535" loading="lazy" decoding="async" alt="王俊凯穿蓝色工装外套站在海滩上，衣领挂着墨镜，身后是海">
+              <figcaption><span>38</span>蓝色工装，和一整片海</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/39.webp" width="1024" height="1535" loading="lazy" decoding="async" alt="王俊凯穿蓝色衬衫在海边闭着眼睛，侧脸安静地感受海风">
+              <figcaption><span>39</span>闭上眼睛，听一会儿海</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="assets/img/full/40.webp" width="1024" height="683" loading="lazy" decoding="async" alt="王俊凯穿蓝色衬衫躺在沙滩上，举着一瓶波子汽水看向镜头">
+              <figcaption><span>40</span>躺在沙滩上，把夏天喝掉</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 她喜欢的一切 -->
+    <section class="section hall page-sheet" id="hall" data-page="10" data-page-title="你喜欢的一切" aria-labelledby="hall-title">
+      <div class="wrap">
+        <header class="section-head hall-head" data-reveal>
+          <p class="eyebrow">THE THINGS YOU LOVE</p>
+          <h2 id="hall-title">你喜欢的一切，都值得被认真对待</h2>
+        </header>
+        <div class="hall-grid">
+          <article class="love-card" data-reveal>
+            <span class="love-no">01</span>
+            <span class="love-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 5l5.3 12.7L43 19.2l-10.3 8.9L35.6 42 24 34.9 12.4 42l2.9-13.9L5 19.2l13.7-1.5z"/></svg>
+            </span>
+            <h3>王俊凯</h3>
+            <p>认真唱歌，认真长大；你也是。</p>
+          </article>
+          <article class="love-card" data-reveal>
+            <span class="love-no">02</span>
+            <span class="love-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="26" rx="10" ry="7"/><circle cx="20" cy="23.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="23.5" r="1.4" fill="currentColor" stroke="none"/><path d="M14.5 20.5c-4-5-8-4.5-10.5-1.5M33.5 20.5c4-5 8-4.5 10.5-1.5M12 29l-7 3M12.5 33l-6 6M36 29l7 3M35.5 33l6 6"/></svg>
+            </span>
+            <h3>小螃蟹</h3>
+            <p>是可爱的代号，也是“我一直在”的意思。</p>
+          </article>
+          <article class="love-card" data-reveal>
+            <span class="love-no">03</span>
+            <span class="love-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 32c6-8 12-8 18 0s12 8 18 0M5 21c6-8 12-8 18 0s12 8 18 0M5 10c6-7 12-7 18 0s12 7 18 0"/></svg>
+            </span>
+            <h3>蓝海</h3>
+            <p>有人为灯亮，有人为灯来。愿你的世界也有很多很多光。</p>
+          </article>
+          <article class="love-card" data-reveal>
+            <span class="love-no">04</span>
+            <span class="love-icon love-icon-text" aria-hidden="true">20</span>
+            <h3>二十岁</h3>
+            <p>不是终点，是刚刚好的开场。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 生日签：从罐子里抽一张二十岁签 -->
+    <section class="section slip page-sheet" id="slip" data-page="11" data-page-title="抽一张二十岁的签" aria-labelledby="slip-title">
+      <span class="blob blob-slip" aria-hidden="true"></span>
+      <div class="wrap">
+        <header class="section-head slip-head" data-reveal>
+          <p class="eyebrow">THE TWENTY SLIPS <span>·</span> 二十张纸条</p>
+          <h2 id="slip-title">抽一张二十岁的签</h2>
+          <p class="lead">把二十岁的好运气折成二十张小纸条。心里想一件事，再抽一张。</p>
+        </header>
+        <div class="slip-layout" data-reveal>
+          <div class="slip-left">
+            <button type="button" class="slip-jar" id="slipJar" aria-label="摇一摇罐子，抽一张二十岁签">
+              <svg viewBox="0 0 260 300" role="img" aria-label="装满手写纸条的玻璃罐">
+                <defs>
+                  <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fffdf8" stop-opacity=".84"/>
+                    <stop offset=".55" stop-color="#f7ecdc" stop-opacity=".55"/>
+                    <stop offset="1" stop-color="#e3c9a9" stop-opacity=".6"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="130" cy="274" rx="86" ry="12" fill="#3a2418" opacity=".16"/>
+                <g>
+                  <g transform="rotate(-30 92 110)">
+                    <rect x="74" y="40" width="18" height="90" rx="3" fill="#e8c5a8" stroke="#c59d7c" stroke-width="1.5"/>
+                    <path d="M79 58h8M79 66h8" stroke="#b99474" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(-18 108 100)">
+                    <rect x="96" y="26" width="20" height="98" rx="3" fill="#f5e8d6" stroke="#d8bfa4" stroke-width="1.5"/>
+                    <path d="M101 43h10M101 51h10M101 59h7" stroke="#c7aa8b" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(-6 130 100)">
+                    <rect x="120" y="18" width="20" height="104" rx="3" fill="#ebc19d" stroke="#c9926e" stroke-width="1.5"/>
+                    <path d="M125 35h10M125 43h8M125 51h10" stroke="#b77c58" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(7 152 100)">
+                    <rect x="145" y="24" width="20" height="100" rx="3" fill="#fbf2e3" stroke="#d5bea5" stroke-width="1.5"/>
+                    <path d="M150 41h10M150 49h10" stroke="#c7aa8b" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                  <g transform="rotate(19 168 106)">
+                    <rect x="161" y="32" width="20" height="96" rx="3" fill="#aeb98a" stroke="#849157" stroke-width="1.5"/>
+                    <path d="M166 49h10M166 57h7" stroke="#6d7a48" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <path d="M76 82 H184 V234 C184 253 168 266 148 266 H112 C92 266 76 253 76 234 Z" fill="url(#jarGlass)" stroke="#5a4132" stroke-opacity=".42" stroke-width="2.4"/>
+                <path d="M86 88 H174" stroke="#fffdf8" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+                <rect x="82" y="48" width="96" height="18" rx="9" fill="#f5ebdc" stroke="#5a4132" stroke-opacity=".42" stroke-width="2.2"/>
+                <path d="M92 120 C92 108 99 100 108 97" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+                <rect x="86" y="156" width="88" height="70" rx="12" fill="#fff9ef" stroke="#d7b99b" stroke-width="1.8"/>
+                <text x="130" y="188" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#d95a30">20</text>
+                <text x="130" y="205" text-anchor="middle" font-family="Arial, 'Noto Sans SC', sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.15" fill="#8b6c58">BIRTHDAY WISHES</text>
+                <text x="130" y="217" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="2" fill="#b28b6d">✦ ✦ ✦</text>
+                <path d="M36 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#d95a30" opacity=".75"/>
+                <path d="M226 156l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e9a44d" opacity=".9"/>
+                <circle cx="220" cy="70" r="3" fill="#d95a30" opacity=".5"/>
+                <circle cx="44" cy="190" r="2.2" fill="#89975a" opacity=".7"/>
+              </svg>
+            </button>
+            <p class="slip-hint">点一下罐子，或者按下面的按钮</p>
+            <button type="button" class="btn-primary" id="slipDraw">抽一张</button>
+            <div class="slip-progress" aria-hidden="true"><i id="slipProgressBar"></i></div>
+            <p class="slip-count" id="slipCount" aria-live="polite">已抽 0 / 20 张</p>
+          </div>
+          <div class="slip-right">
+            <article class="slip-card is-empty" id="slipCard" aria-live="polite" aria-atomic="true">
+              <div class="slip-inner">
+                <p class="slip-kicker"><span>二十岁签</span><span id="slipNo">NO. —</span></p>
+                <div class="slip-empty" id="slipEmpty">
+                  <span aria-hidden="true">?</span>
+                  <p>先在心里想一件事</p>
+                </div>
+                <div class="slip-content" id="slipContent" hidden>
+                  <div class="slip-line yi"><span class="slip-mark">宜</span><strong id="slipYi"></strong></div>
+                  <div class="slip-line ji"><span class="slip-mark">忌</span><strong id="slipJi"></strong></div>
+                  <p class="slip-text" id="slipText"></p>
+                </div>
+                <span class="slip-seal" aria-hidden="true">20</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 许愿：吹蜡烛 -->
+    <section class="section wish page-sheet" id="wish" data-page="12" data-page-title="许愿时间" aria-labelledby="wish-title">
+      <div class="stars stars-warm" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section-head wish-head" data-reveal>
+          <p class="eyebrow">MAKE A WISH <span>·</span> 许愿时间</p>
+          <h2 id="wish-title">在二十岁的开头，<br>许一个愿</h2>
+          <p class="lead">对着蜡烛悄悄许个愿，然后吹灭它。<br>不用急，愿望可以慢慢想。</p>
+        </header>
+        <div class="wish-stage" id="wishStage" data-reveal>
+          <div class="cake-scene" id="cakeScene">
+            <div class="cake-halo" aria-hidden="true"></div>
+            <div class="cake" role="group" aria-label="二十岁生日蛋糕，两支数字蜡烛">
+              <div class="candle-row">
+                <button type="button" class="candle" data-candle="0" aria-pressed="false" aria-label="吹灭数字 2 蜡烛">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="candle-body">2</span>
+                </button>
+                <button type="button" class="candle" data-candle="1" aria-pressed="false" aria-label="吹灭数字 0 蜡烛">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="candle-body">0</span>
+                </button>
+              </div>
+              <div class="cake-top" aria-hidden="true">
+                <i class="spr s1"></i><i class="spr s2"></i><i class="spr s3"></i><i class="spr s4"></i>
+                <i class="spr s5"></i><i class="spr s6"></i><i class="spr s7"></i><i class="spr s8"></i><i class="spr s9"></i>
+                <span class="icing"></span>
+              </div>
+              <div class="cake-tier" aria-hidden="true"></div>
+              <div class="cake-plate" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="wish-panel">
+            <p class="wish-status" id="wishStatus" aria-live="polite">两支蜡烛都还亮着。点一下火焰，或者用嘴吹灭它。</p>
+            <div class="wish-actions">
+              <button type="button" class="btn-soft" id="micBlow">用麦克风吹一下</button>
+              <button type="button" class="btn-soft btn-ghost" id="wishReset" hidden>再许一次</button>
+            </div>
+            <div class="wish-reveal" id="wishReveal" hidden>
+              <p class="wish-reveal-kicker">WISH RECEIVED</p>
+              <p class="wish-reveal-text" id="wishRevealText">愿望已经替你收好了。<br>剩下的，交给二十岁的你去实现。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 尾声 -->
+    <section class="section finale page-sheet" id="end" data-page="13" data-page-title="尾声 · 时间胶囊" aria-labelledby="end-title">
+      <div class="wrap">
+        <div class="finale-inner" data-reveal>
+          <p class="eyebrow">TWENTY <span>·</span> 12.26</p>
+          <h2 class="finale-title" id="end-title">你追的那束光，<br>也照在你自己身上。</h2>
+          <p class="finale-sub" id="finaleSub">二十岁，生日快乐。</p>
+          <p class="finale-line">愿你多出一些好时光，常青，也常安。</p>
+          <div class="finale-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+          <p class="finale-sign">写给你的第二十个生日</p>
+
+          <!-- 时间胶囊：写给三十岁的自己 -->
+          <div class="capsule">
+            <button type="button" class="capsule-toggle" id="capsuleToggle" aria-expanded="false" aria-controls="capsulePanel">
+              <span class="capsule-toggle-label">写给三十岁的自己</span>
+              <span class="capsule-toggle-hint">留下一点此刻 <i aria-hidden="true">＋</i></span>
+            </button>
+            <div class="capsule-panel" id="capsulePanel" hidden>
+              <label class="sr-only" for="capsuleText">写给三十岁的自己的话</label>
+              <textarea id="capsuleText" rows="4" maxlength="300" placeholder="如果三十岁的你看到这句话，希望那时的你……"></textarea>
+              <div class="capsule-actions">
+                <button type="button" class="btn-secondary" id="capsuleSave">封存这句话</button>
+                <span class="capsule-note" id="capsuleNote">只保存在这台设备上，不会上传。</span>
+              </div>
+              <div class="capsule-saved" id="capsuleSaved" hidden>
+                <p class="capsule-saved-kicker">SEALED <span>·</span> <span id="capsuleDate"></span></p>
+                <p class="capsule-saved-text" id="capsuleSavedText"></p>
+                <button type="button" class="capsule-edit" id="capsuleEdit">重新写</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-sheet" id="back-cover" data-page="14" data-page-title="封底">
+    <p class="footer-main" id="footerMain">故事还长，我们慢慢写。</p>
+  </footer>
+
+  <!-- 名字入口 -->
+  <div class="name-gate" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="nameGateTitle" aria-describedby="nameGateDesc nameHint" hidden>
+    <div class="name-gate-backdrop" aria-hidden="true"></div>
+    <div class="name-gate-card">
+      <span class="name-gate-tape" aria-hidden="true"></span>
+      <p class="name-gate-kicker">BEFORE WE BEGIN <span>·</span> 先写一个名字</p>
+      <h2 id="nameGateTitle">这本书，<br>想写你的名字。</h2>
+      <p class="name-gate-desc" id="nameGateDesc">写下你的名字，对上了，才翻得开。</p>
+      <form class="name-form" id="nameForm" novalidate>
+        <label class="sr-only" for="nameInput">你的名字或昵称</label>
+        <div class="name-field">
+          <input type="text" id="nameInput" name="name" maxlength="12" placeholder="输入你的名字" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="nameHint nameError">
+          <span class="name-field-line" aria-hidden="true"></span>
+        </div>
+        <p class="name-error" id="nameError" role="alert" hidden>名字不对哈，这本书只属于那个特别的人</p>
+        <button type="submit" class="name-submit" id="nameSubmit">翻开我的二十岁 <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="name-hint" id="nameHint">只保存在这台设备上，不会上传。</p>
+      <span class="name-gate-stamp" aria-hidden="true">20</span>
+    </div>
+  </div>
+
+  <!-- 大图预览 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    <figure class="lb-figure">
+      <div class="lb-loading" id="lbLoading" aria-hidden="true"><span></span><small>原图加载中…</small></div>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <div class="lb-bar">
+      <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">←</button>
+      <span class="lb-count" id="lbCount" aria-live="polite"></span>
+      <a class="lb-save" id="lbSave" href="#" download="生日特刊.jpg" target="_blank" rel="noopener">保存图片 ↓</a>
+      <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">→</button>
+    </div>
+    <p class="lb-hint" id="lbHint">点「保存图片」下载 JPG 原图；手机上若没有自动下载，长按图片即可保存。</p>
+  </div>
+
+  <!-- 翻页转场 -->
+  <div class="page-turner" id="pageTurner" aria-hidden="true">
+    <div class="page-turner-sheet">
+      <span class="page-turner-kicker">TURNING TO</span>
+      <strong id="pageTurnerNo">P.02</strong>
+      <span id="pageTurnerTitle">目录</span>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=name6" defer></script>
+</body>
+</html>
