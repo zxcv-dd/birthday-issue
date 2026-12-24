@@ -74,35 +74,17 @@
     const heroFor = $('#heroFor');
     if (heroFor) heroFor.textContent = has ? `给二十岁的${clean}` : '给二十岁的你';
 
-    const heroLead = $('#heroLead');
-    if (heroLead) {
-      heroLead.textContent = '';
-      heroLead.append('一本关于光的相册，');
-      heroLead.append(document.createElement('br'));
-      heroLead.append(has ? `送给今天唯一的主角——${clean}。` : '送给今天唯一的主角。');
-    }
-
-    const tocGuest = $('#tocGuest');
-    if (tocGuest) tocGuest.textContent = has ? clean : '亲爱的你';
-
-    const letterName = $('#letterName');
-    const letterSalute = $('#letterSalute');
-    if (letterName) letterName.textContent = clean;
-    if (letterSalute) letterSalute.hidden = !has;
-
-    const wishText = $('#wishRevealText');
-    if (wishText) {
-      wishText.textContent = '';
-      wishText.append(has ? `${clean}，愿望已经替你收好了。` : '愿望已经替你收好了。');
-      wishText.append(document.createElement('br'));
-      wishText.append('剩下的，交给二十岁的你去实现。');
-    }
-
     const finaleSub = $('#finaleSub');
-    if (finaleSub) finaleSub.textContent = has ? `${clean}，二十岁，生日快乐。` : '二十岁，生日快乐。';
-
-    const footerMain = $('#footerMain');
-    if (footerMain) footerMain.textContent = has ? `${clean}，故事还长，我们慢慢写。` : '故事还长，我们慢慢写。';
+    if (finaleSub) {
+      finaleSub.textContent = '';
+      if (has) {
+        finaleSub.append(clean);
+        finaleSub.append(document.createElement('br'));
+        finaleSub.append('生日快乐');
+      } else {
+        finaleSub.append('二十岁，生日快乐。');
+      }
+    }
 
     document.body.classList.toggle('has-name', has);
     if (has) document.body.dataset.guestName = clean;
