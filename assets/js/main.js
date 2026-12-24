@@ -14,13 +14,31 @@
   const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ------------------------------------------------------------------------
-     Name gate — only "唐宁" unlocks the issue. Once entered, the name is
-     woven through the cover, contents card, letter, wish, finale and cover.
+     Name gate — only the intended reader's name unlocks the issue. The name
+     itself is not written in the source: input is checked against a salted
+     fingerprint, then woven through cover, contents, letter, wish and finale.
      Everything stays on this device (localStorage), never uploaded.
      ------------------------------------------------------------------------ */
   const NAME_KEY = 'bday20:name:v1';
   const NAME_MAX = 12;
-  const REQUIRED_NAME = '唐宁';
+  const NAME_FINGERPRINT = '15566fd179add';
+  const nameFingerprint = (value) => {
+    const str = `bday20::${value}::issue`;
+    let h1 = 0xdeadbeef ^ str.length;
+    let h2 = 0x41c6ce57 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  };
+  const isUnlockedName = (value) => {
+    const clean = normalizeName(value);
+    return clean.length > 0 && nameFingerprint(clean) === NAME_FINGERPRINT;
+  };
   const normalizeName = (value) => Array.from(
     String(value || '')
       .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -37,7 +55,8 @@
     } catch (error) { /* private mode / file:// */ }
   };
 
-  let guestName = readStoredName() === REQUIRED_NAME ? REQUIRED_NAME : '';
+  const savedName = readStoredName();
+  let guestName = isUnlockedName(savedName) ? savedName : '';
   if (!guestName) storeName('');
   const nameGate = $('#nameGate');
   const nameForm = $('#nameForm');
@@ -131,7 +150,7 @@
   const submitName = () => {
     if (!nameGate) return;
     const clean = normalizeName(nameInput ? nameInput.value : '');
-    if (clean !== REQUIRED_NAME) {
+    if (!isUnlockedName(clean)) {
       if (nameInput) {
         nameInput.setAttribute('aria-invalid', 'true');
         nameInput.focus({ preventScroll: true });
