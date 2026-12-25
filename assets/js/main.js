@@ -13,6 +13,26 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* Defer the full Chinese serif face until after the first paint/load so slow
+     connections can show the name gate and cover right away with system serif. */
+  const loadSerifFont = () => {
+    if (document.documentElement.classList.contains('fonts-loaded')) return;
+    const fontStyle = document.createElement('style');
+    fontStyle.textContent = '@font-face{font-family:"Noto Serif SC";src:url("assets/fonts/NotoSerifSC-Birthday.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap;}';
+    document.head.appendChild(fontStyle);
+    if (document.fonts && typeof document.fonts.load === 'function') {
+      Promise.all([
+        document.fonts.load('500 16px "Noto Serif SC"', '二十岁生日快乐'),
+        document.fonts.load('600 16px "Noto Serif SC"', '写给二十岁的你'),
+      ]).then(() => document.documentElement.classList.add('fonts-loaded'))
+        .catch(() => document.documentElement.classList.add('fonts-loaded'));
+    } else {
+      document.documentElement.classList.add('fonts-loaded');
+    }
+  };
+  if (document.readyState === 'complete') window.setTimeout(loadSerifFont, 0);
+  else window.addEventListener('load', () => window.setTimeout(loadSerifFont, 0), { once: true });
+
   /* ------------------------------------------------------------------------
      Name gate — only the intended reader's name unlocks the issue. The name
      itself is not written in the source: input is checked against a salted
@@ -194,7 +214,7 @@
 
   applyGuestName(guestName);
   if (nameGate && !guestName) {
-    window.setTimeout(openNameGate, 140);
+    openNameGate();
   }
 
   /* ------------------------------------------------------------------------
