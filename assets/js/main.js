@@ -36,8 +36,8 @@
   /* ------------------------------------------------------------------------
      Name gate — only the intended reader's name unlocks the issue. The name
      itself is not written in the source: input is checked against a salted
-     fingerprint, then woven through cover, contents, letter, wish and finale.
-     Everything stays on this device (localStorage), never uploaded.
+     fingerprint, then shown on the cover and finale. The gate is intentionally
+     not remembered: every fresh page load starts locked and asks again.
      ------------------------------------------------------------------------ */
   const NAME_KEY = 'bday20:name:v1';
   const NAME_MAX = 12;
@@ -65,19 +65,9 @@
       .replace(/\s+/g, ' ')
       .trim()
   ).slice(0, NAME_MAX).join('');
-  const readStoredName = () => {
-    try { return normalizeName(localStorage.getItem(NAME_KEY) || ''); } catch (error) { return ''; }
-  };
-  const storeName = (value) => {
-    try {
-      if (value) localStorage.setItem(NAME_KEY, value);
-      else localStorage.removeItem(NAME_KEY);
-    } catch (error) { /* private mode / file:// */ }
-  };
-
-  const savedName = readStoredName();
-  let guestName = isUnlockedName(savedName) ? savedName : '';
-  if (!guestName) storeName('');
+  // Always start locked, and clear any name remembered by older versions.
+  let guestName = '';
+  try { localStorage.removeItem(NAME_KEY); } catch (error) { /* private mode / file:// */ }
   const nameGate = $('#nameGate');
   const nameForm = $('#nameForm');
   const nameInput = $('#nameInput');
@@ -170,7 +160,6 @@
       nameInput.removeAttribute('aria-invalid');
     }
     if (nameError) nameError.hidden = true;
-    storeName(clean);
     applyGuestName(clean);
     closeNameGate();
   };
@@ -213,7 +202,7 @@
   }
 
   applyGuestName(guestName);
-  if (nameGate && !guestName) {
+  if (nameGate) {
     openNameGate();
   }
 
