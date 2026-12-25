@@ -475,15 +475,18 @@
   const registerPhoto = (img) => {
     if (!img) return;
     const src = img.getAttribute('src') || '';
-    const match = src.match(/(\d{2})\.webp$/);
+    // Page images are light previews (or responsive cover variants); the
+    // full-resolution file is resolved separately and only fetched by lightbox.
+    const match = src.match(/(?:full|preview|hero)\/(\d{2})(?:-\d+)?\.webp$/);
     if (!match) return;
     const num = Number(match[1]);
     if (photoItemsByNumber.has(num)) return;
+    const numText = String(num).padStart(2, '0');
     photoItemsByNumber.set(num, {
       num,
-      full: src,
+      full: `assets/img/full/${numText}.webp`,
       alt: img.getAttribute('alt') || '',
-      caption: `${String(num).padStart(2, '0')} · ${PHOTO_CAPTIONS[num] || '生日特刊'}`,
+      caption: `${numText} · ${PHOTO_CAPTIONS[num] || '生日特刊'}`,
     });
   };
   if (heroMedia) registerPhoto($('img', heroMedia));
@@ -544,10 +547,13 @@
   if (lightbox && lbImg && lbCaption && lbCount) {
     lbImg.addEventListener('load', () => lightbox.classList.remove('is-loading'));
     lbImg.addEventListener('error', () => lightbox.classList.remove('is-loading'));
-    const photoIndexBySrc = new Map();
-    galleryItems.forEach((item, index) => {
-      if (item.full) photoIndexBySrc.set(item.full, index);
-    });
+    const photoNumberFromImg = (img) => {
+      const src = img ? (img.getAttribute('src') || '') : '';
+      const match = src.match(/(?:full|preview|hero)\/(\d{2})(?:-\d+)?\.webp$/);
+      return match ? Number(match[1]) : null;
+    };
+    const photoIndexByNumber = new Map();
+    galleryItems.forEach((item, index) => photoIndexByNumber.set(item.num, index));
     const enhanceZoomTarget = (element, index) => {
       element.classList.add('is-zoomable');
       element.setAttribute('role', 'button');
@@ -564,12 +570,14 @@
     photoCards.forEach((figure) => {
       const img = $('img', figure);
       if (!img) return;
-      const index = photoIndexBySrc.get(img.getAttribute('src') || '');
+      const num = photoNumberFromImg(img);
+      const index = num !== null ? photoIndexByNumber.get(num) : undefined;
       if (index !== undefined) enhanceZoomTarget(figure, index);
     });
     if (heroMedia) {
       const heroImg = $('img', heroMedia);
-      const heroIndex = heroImg ? photoIndexBySrc.get(heroImg.getAttribute('src') || '') : undefined;
+      const heroNum = photoNumberFromImg(heroImg);
+      const heroIndex = heroNum !== null ? photoIndexByNumber.get(heroNum) : undefined;
       if (heroIndex !== undefined) enhanceZoomTarget(heroMedia, heroIndex);
     }
 
