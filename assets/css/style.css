@@ -3,22 +3,6 @@
    Paper, film & midnight stage. Layout inspired by Harmann60/Happy-Birthday (MIT).
    ========================================================================== */
 
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url("../fonts/NotoSerifSC-Birthday.woff") format("woff");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Noto Sans SC";
-  src: url("../fonts/NotoSansSC-Birthday.woff") format("woff");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --paper: #f3e8d8;
   --paper-2: #ede0cf;
@@ -37,11 +21,17 @@
   --lavender: #bba8ff;
   --pink: #f1b6c6;
   --silver: #f5f0ff;
-  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
-  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --pad: clamp(20px, 4.4vw, 56px);
   --wrap-max: 1220px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The full serif face is loaded only after the first page load has finished,
+   so slow networks can paint the gate and cover immediately with system serif. */
+html.fonts-loaded {
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, "Times New Roman", serif;
 }
 
 *,
