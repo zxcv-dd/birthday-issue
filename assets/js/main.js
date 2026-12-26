@@ -1271,8 +1271,8 @@
 
       const capsule = $('#capsuleText');
       const savedText = $('#capsuleSavedText');
-      const message = (savedText && savedText.textContent.trim()) ||
-        (capsule && capsule.value.trim()) ||
+      const message = (capsule && !capsule.hidden && capsule.value.trim()) ||
+        (savedText && savedText.textContent.trim()) ||
         '愿你多出一些好时光，常青，也常安。';
       const maxWidth = 770;
       const maxLines = 9;
