@@ -170,13 +170,6 @@
       submitName();
     });
   }
-  const nameSkip = $('#nameSkip');
-  if (nameSkip) {
-    nameSkip.addEventListener('click', () => {
-      applyGuestName('');
-      closeNameGate();
-    });
-  }
   if (nameInput) {
     nameInput.addEventListener('input', () => {
       if (nameError && !nameError.hidden) {
