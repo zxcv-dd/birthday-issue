@@ -3802,3 +3802,33 @@ body > .site-footer.page-sheet { margin-bottom: 28px; }
   .spark { display: none; }
   .lb-loading span { animation: none; }
 }
+
+
+/* Keepsake card: a compact, thumb-friendly ending action on phones. */
+.keepsake-action {
+  width: min(100%, 420px);
+  margin: clamp(28px, 6vw, 52px) auto 0;
+  padding: 20px 18px 16px;
+  border: 1px solid rgba(139, 117, 102, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 250, 241, 0.72);
+  text-align: center;
+}
+.keepsake-kicker {
+  margin: 0 0 12px;
+  color: #8a7667;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.keepsake-button {
+  min-height: 48px;
+  width: 100%;
+}
+.keepsake-note {
+  margin: 10px 0 0;
+  color: #8a7667;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.7;
+}
