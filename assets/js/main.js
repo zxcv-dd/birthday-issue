@@ -280,7 +280,7 @@
      - jumping (contents / scroll cue): a paper veil sweeps up, the target is
        swapped underneath it, and the veil lifts off the top
      ------------------------------------------------------------------------ */
-  const pageSheets = $('.page-sheet');
+  const pageSheets = $$('.page-sheet');
 
   /* Small-screen chapter menu, following the page currently in view. */
   const mobileNav = $('#mobileNav');
@@ -290,31 +290,45 @@
   const mobileNavTitle = $('#mobileNavTitle');
   if (mobileNav && mobileNavMenu && mobileNavLinks && mobileNavNumber && mobileNavTitle) {
     const navPages = pageSheets.filter((page) => page.id && page.dataset.page);
-    navPages.forEach((page) => {
-      const link = document.createElement('a');
-      link.href = '#' + page.id;
-      link.className = 'mobile-nav-item';
-      link.innerHTML = '<span>P.' + page.dataset.page + '</span><span></span>';
-      link.lastElementChild.textContent = page.dataset.pageTitle || page.id;
-      mobileNavLinks.appendChild(link);
-      link.addEventListener('click', () => { mobileNavMenu.open = false; });
-    });
+    const navItems = $$('.mobile-nav-item', mobileNavLinks);
+    navItems.forEach((link) => link.addEventListener('click', () => { mobileNavMenu.open = false; }));
+
     const setCurrentPage = (page) => {
       mobileNavNumber.textContent = 'P.' + page.dataset.page;
       mobileNavTitle.textContent = page.dataset.pageTitle || page.id;
-      $('.mobile-nav-item', mobileNavLinks).forEach((link) => {
+      navItems.forEach((link) => {
         const active = link.getAttribute('href') === '#' + page.id;
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
     };
-    if ('IntersectionObserver' in window) {
-      const navObserver = new IntersectionObserver((entries) => {
-        const current = entries.find((entry) => entry.isIntersecting);
-        if (current) setCurrentPage(current.target);
-      }, { rootMargin: '-34% 0px -56% 0px', threshold: 0 });
-      navPages.forEach((page) => navObserver.observe(page));
-    }
+    const updateMobilePage = () => {
+      const marker = window.innerHeight * 0.4;
+      let current = navPages.find((page) => {
+        const rect = page.getBoundingClientRect();
+        return rect.top <= marker && rect.bottom > marker;
+      });
+      if (!current) {
+        current = navPages.reduce((best, page) => {
+          const rect = page.getBoundingClientRect();
+          const distance = Math.min(Math.abs(rect.top - marker), Math.abs(rect.bottom - marker));
+          return !best || distance < best.distance ? { page, distance } : best;
+        }, null).page;
+      }
+      if (current) setCurrentPage(current);
+    };
+    let navUpdateScheduled = false;
+    const scheduleMobilePageUpdate = () => {
+      if (navUpdateScheduled) return;
+      navUpdateScheduled = true;
+      requestAnimationFrame(() => {
+        updateMobilePage();
+        navUpdateScheduled = false;
+      });
+    };
+    window.addEventListener('scroll', scheduleMobilePageUpdate, { passive: true });
+    window.addEventListener('resize', scheduleMobilePageUpdate);
+    updateMobilePage();
   }
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     const settleObserver = new IntersectionObserver((entries, observer) => {
