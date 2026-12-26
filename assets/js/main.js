@@ -280,7 +280,42 @@
      - jumping (contents / scroll cue): a paper veil sweeps up, the target is
        swapped underneath it, and the veil lifts off the top
      ------------------------------------------------------------------------ */
-  const pageSheets = $$('.page-sheet');
+  const pageSheets = $('.page-sheet');
+
+  /* Small-screen chapter menu, following the page currently in view. */
+  const mobileNav = $('#mobileNav');
+  const mobileNavMenu = $('#mobileNavMenu');
+  const mobileNavLinks = $('#mobileNavLinks');
+  const mobileNavNumber = $('#mobileNavNumber');
+  const mobileNavTitle = $('#mobileNavTitle');
+  if (mobileNav && mobileNavMenu && mobileNavLinks && mobileNavNumber && mobileNavTitle) {
+    const navPages = pageSheets.filter((page) => page.id && page.dataset.page);
+    navPages.forEach((page) => {
+      const link = document.createElement('a');
+      link.href = '#' + page.id;
+      link.className = 'mobile-nav-item';
+      link.innerHTML = '<span>P.' + page.dataset.page + '</span><span></span>';
+      link.lastElementChild.textContent = page.dataset.pageTitle || page.id;
+      mobileNavLinks.appendChild(link);
+      link.addEventListener('click', () => { mobileNavMenu.open = false; });
+    });
+    const setCurrentPage = (page) => {
+      mobileNavNumber.textContent = 'P.' + page.dataset.page;
+      mobileNavTitle.textContent = page.dataset.pageTitle || page.id;
+      $('.mobile-nav-item', mobileNavLinks).forEach((link) => {
+        const active = link.getAttribute('href') === '#' + page.id;
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver((entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setCurrentPage(current.target);
+      }, { rootMargin: '-34% 0px -56% 0px', threshold: 0 });
+      navPages.forEach((page) => navObserver.observe(page));
+    }
+  }
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     const settleObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -587,6 +622,22 @@
     });
     window.addEventListener('keydown', (event) => {
       if (lightbox.hidden) return;
+      if (event.key === 'Tab') {
+        const focusables = $('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])', lightbox)
+          .filter((el) => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
       if (event.key === 'Escape') {
         event.preventDefault();
         closeLightbox();
