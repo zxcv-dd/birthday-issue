@@ -1205,4 +1205,159 @@
       });
     }
   }
+  /* ------------------------------------------------------------------------
+     Birthday keepsake — render a personalized card locally and offer the
+     native share sheet on phones, with a download fallback.
+     ------------------------------------------------------------------------ */
+  const saveKeepsake = $('#saveKeepsake');
+  const keepsakeNote = $('#keepsakeNote');
+  if (saveKeepsake && keepsakeNote) {
+    const makeKeepsakeBlob = async () => {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('canvas-unavailable');
+
+      const roundedRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
+        else ctx.rect(x, y, w, h);
+      };
+      ctx.fillStyle = '#f3e8d8';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(217, 90, 48, 0.09)';
+      ctx.beginPath(); ctx.arc(970, 120, 180, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(95, 1260, 145, 0, Math.PI * 2); ctx.fill();
+
+      roundedRect(48, 48, 984, 1254, 28);
+      ctx.fillStyle = '#fffaf1'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#d8c4aa'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(217, 90, 48, 0.42)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(112, 192); ctx.lineTo(968, 192); ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8a7667';
+      ctx.font = '600 22px Arial, sans-serif';
+      ctx.fillText('BIRTHDAY ISSUE  ·  VOL. 20', 540, 132);
+      ctx.fillStyle = '#d95a30';
+      ctx.font = '700 92px serif';
+      ctx.fillText('二十岁', 540, 330);
+      ctx.fillStyle = '#4d3e32';
+      ctx.font = '500 46px serif';
+      ctx.fillText('生日快乐', 540, 404);
+
+      const name = guestName ? '送给 ' + guestName : '送给今天的主角';
+      ctx.fillStyle = '#8a7667';
+      ctx.font = '400 30px serif';
+      ctx.fillText(name, 540, 486);
+
+      ctx.fillStyle = '#d95a30';
+      ctx.beginPath(); ctx.arc(540, 594, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffaf1';
+      ctx.font = '700 38px Georgia, serif';
+      ctx.fillText('20', 540, 607);
+
+      ctx.fillStyle = '#8a7667';
+      ctx.font = '600 20px Arial, sans-serif';
+      ctx.fillText('写给未来的你', 540, 710);
+      ctx.strokeStyle = 'rgba(139, 117, 102, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(230, 738); ctx.lineTo(850, 738); ctx.stroke();
+
+      const capsule = $('#capsuleText');
+      const savedText = $('#capsuleSavedText');
+      const message = (savedText && savedText.textContent.trim()) ||
+        (capsule && capsule.value.trim()) ||
+        '愿你多出一些好时光，常青，也常安。';
+      const maxWidth = 770;
+      const maxLines = 9;
+      let fontSize = 34;
+      let lines = [];
+      const getLines = (size) => {
+        ctx.font = size + 'px serif';
+        const output = [];
+        String(message).split(/\n/).forEach((paragraph) => {
+          let line = '';
+          Array.from(paragraph).forEach((char) => {
+            if (line && ctx.measureText(line + char).width > maxWidth) {
+              output.push(line);
+              line = char;
+            } else {
+              line += char;
+            }
+          });
+          if (line) output.push(line);
+        });
+        return output;
+      };
+      lines = getLines(fontSize);
+      while (lines.length > maxLines && fontSize > 26) {
+        fontSize -= 2;
+        lines = getLines(fontSize);
+      }
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+      }
+      ctx.font = fontSize + 'px serif';
+      ctx.fillStyle = '#4d3e32';
+      const lineHeight = fontSize * 1.65;
+      const firstY = 800;
+      lines.forEach((line, index) => ctx.fillText(line, 540, firstY + index * lineHeight, maxWidth));
+
+      const issueDate = ($('#cover .hero-date strong') || {}).textContent || '2026.12.26';
+      ctx.fillStyle = '#8a7667';
+      ctx.font = '500 22px Arial, sans-serif';
+      ctx.fillText(issueDate.trim(), 540, 1164);
+      ctx.fillStyle = '#4d3e32';
+      ctx.font = '400 24px serif';
+      ctx.fillText('故事还长，我们慢慢写。', 540, 1226);
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('canvas-export-failed')), 'image/png');
+      });
+    };
+
+    saveKeepsake.addEventListener('click', async () => {
+      saveKeepsake.disabled = true;
+      keepsakeNote.textContent = '正在生成纪念卡…';
+      try {
+        const blob = await makeKeepsakeBlob();
+        const file = new File([blob], '二十岁生日纪念卡.png', { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '二十岁生日纪念卡',
+            text: '把今天的祝福收好。',
+          });
+          keepsakeNote.textContent = '纪念卡已准备好，可以在分享菜单里保存图片。';
+        } else {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = file.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+          keepsakeNote.textContent = '纪念卡已生成；如果没有自动保存，请长按图片或再点一次保存。';
+        }
+      } catch (error) {
+        if (error && error.name === 'AbortError') {
+          keepsakeNote.textContent = '已取消保存；你可以随时再生成纪念卡。';
+        } else {
+          console.warn('Keepsake card unavailable:', error);
+          keepsakeNote.textContent = '这台设备暂时无法生成图片，请试试更新浏览器后再保存。';
+        }
+      } finally {
+        saveKeepsake.disabled = false;
+      }
+    });
+  }
+
 })();
