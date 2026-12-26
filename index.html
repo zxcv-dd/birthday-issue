@@ -13,7 +13,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23d95a30'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23fff7ea'%3E20%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" as="image" href="assets/img/hero/01-720.webp" imagesrcset="assets/img/hero/01-480.webp 480w, assets/img/hero/01-720.webp 720w, assets/img/hero/01-1080.webp 1080w" imagesizes="(max-width: 860px) 90vw, 50vw" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=keepsake1">
+  <link rel="stylesheet" href="assets/css/style.css?v=chapters1">
 </head>
 <body>
   <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -733,6 +733,22 @@
     <p class="footer-main" id="footerMain">故事还长，我们慢慢写。</p>
   </footer>
 
+  <!-- Mobile chapter navigation -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="手机快速导航">
+    <a class="mobile-nav-shortcut" href="#contents"><span aria-hidden="true">☷</span><small>目录</small></a>
+    <details class="mobile-nav-menu" id="mobileNavMenu">
+      <summary aria-label="打开章节导航">
+        <span class="mobile-nav-current"><b id="mobileNavNumber">P.01</b><span id="mobileNavTitle">封面</span></span>
+        <span class="mobile-nav-open-label">章节 <i aria-hidden="true">⌃</i></span>
+      </summary>
+      <div class="mobile-nav-sheet">
+        <p class="mobile-nav-sheet-title">选一页继续翻</p>
+        <div class="mobile-nav-links" id="mobileNavLinks" aria-label="章节列表"></div>
+      </div>
+    </details>
+    <a class="mobile-nav-shortcut mobile-nav-wish" href="#wish"><span aria-hidden="true">✦</span><small>许愿</small></a>
+  </nav>
+
   <!-- 名字入口 -->
   <div class="name-gate" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="nameGateTitle" aria-describedby="nameGateDesc nameHint" hidden>
     <div class="name-gate-backdrop" aria-hidden="true"></div>
@@ -769,7 +785,7 @@
       <a class="lb-save" id="lbSave" href="#" download="生日特刊.jpg" target="_blank" rel="noopener">保存图片 ↓</a>
       <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">→</button>
     </div>
-    <p class="lb-hint" id="lbHint">点「保存图片」下载 JPG 原图；手机上若没有自动下载，长按图片即可保存。</p>
+    <p class="lb-hint" id="lbHint">左右滑动切换照片，也可以点两侧箭头。点「保存图片」下载 JPG 原图；手机上若没有自动下载，长按图片即可保存。</p>
   </div>
 
   <!-- 翻页转场 -->
@@ -781,6 +797,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=keepsake1" defer></script>
+  <script src="assets/js/main.js?v=chapters1" defer></script>
 </body>
 </html>
