@@ -1375,7 +1375,7 @@
       const firstY = 800;
       lines.forEach((line, index) => ctx.fillText(line, 540, firstY + index * lineHeight, maxWidth));
 
-      const issueDate = ($('#cover .hero-date strong') || {}).textContent || '2026.12.26';
+      const issueDate = ($('#cover .hero-date strong') || {}).textContent || '2026.12.27';
       ctx.fillStyle = '#8a7667';
       ctx.font = '500 22px Arial, sans-serif';
       ctx.fillText(issueDate.trim(), 540, 1164);
